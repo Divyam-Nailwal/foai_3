@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="AI Chatbot Playground — Chat with an AI and generate stunning images from text prompts." />
+  <title>AI Chatbot Playground</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       APP SHELL
+  ============================================================ -->
+  <div class="app-wrapper">
+
+    <!-- Sidebar / Branding -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">✦</div>
+        <span class="logo-text">AI<span class="logo-accent">Chat</span></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" id="nav-chat" aria-label="Chat">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Chat</span>
+        </button>
+        <button class="nav-item" id="nav-images" aria-label="Images">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          <span>Images</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="model-badge">
+          <span class="model-dot"></span>
+          Llama 3.3 70B
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Header -->
+      <header class="chat-header">
+        <div class="header-info">
+          <h1 class="header-title">AI Chatbot Playground</h1>
+          <p class="header-subtitle">Powered by OpenRouter &amp; Hugging Face</p>
+        </div>
+        <button class="clear-btn" id="clearChatBtn" aria-label="Clear conversation">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+          </svg>
+          Clear
+        </button>
+      </header>
+
+      <!-- Chat Messages Container -->
+      <section class="chat-container" id="chatContainer" aria-live="polite" aria-label="Conversation">
+
+        <!-- Welcome state (shown when no messages) -->
+        <div class="welcome-state" id="welcomeState">
+          <div class="welcome-icon">✦</div>
+          <h2 class="welcome-title">How can I help you today?</h2>
+          <p class="welcome-sub">Ask me anything, or generate an image from a text prompt.</p>
+          <div class="suggestion-chips">
+            <button class="chip" data-prompt="Explain quantum computing in simple terms">⚛️ Explain quantum
+              computing</button>
+            <button class="chip" data-prompt="Write a short poem about the ocean">🌊 Poem about the ocean</button>
+            <button class="chip" data-prompt="What are the best practices for clean code?">💻 Clean code tips</button>
+            <button class="chip" data-prompt="Give me 5 creative startup ideas for 2025">💡 Startup ideas 2025</button>
+          </div>
+        </div>
+
+        <!-- Messages will be injected here by script.js -->
+      </section>
+
+      <!-- Input Area -->
+      <footer class="input-area">
+        <div class="input-wrapper">
+          <textarea id="userInput" class="message-input" placeholder="Message AI Chatbot..." rows="1"
+            aria-label="Type your message" maxlength="4000"></textarea>
+
+          <div class="input-actions">
+            <!-- Image Gen Button -->
+            <button class="action-btn img-btn" id="generateImageBtn" title="Generate image from prompt"
+              aria-label="Generate Image">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span class="btn-label">Image</span>
+            </button>
+
+            <!-- Send Button -->
+            <button class="action-btn send-btn" id="sendBtn" title="Send message" aria-label="Send message">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>
